@@ -34,13 +34,14 @@ jobs:
             directory: examples
             advisory: "*.bzl"
             files: |
+              args_location_expansion/rules/defs.bzl
               dynamic_deps/rules/runfiles_dir.bzl
               helpers/defs.bzl
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: tamird/sty@bb64d86f857c970d18b73b8255a40106fbf813ce
+      - uses: tamird/sty@1b5525e17c9da26d83e6928490d9c9e30af6c4f9
         with:
           audit-loads: true
           advisory-pathspecs: ${{ matrix.advisory }}

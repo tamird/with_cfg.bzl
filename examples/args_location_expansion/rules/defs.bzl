@@ -2,7 +2,7 @@ load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
 
 def _setting_value(target):
     # type: (Target) -> str
-    value = target[BuildSettingInfo].value  # type: object
+    value = getattr(target[BuildSettingInfo], "value", None)
     if type(value) != "string":
         fail("expected a string setting for {}, got {}".format(target.label, type(value)))
     if not value or value == "unset":
