@@ -1,13 +1,18 @@
 load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
 
+def _setting_value(target):
+    # type: (Target) -> str
+    value = target[BuildSettingInfo].value  # type: object
+    if type(value) != "string":
+        fail("expected a string setting for {}, got {}".format(target.label, type(value)))
+    if not value or value == "unset":
+        fail("{} is unset".format(target.label))
+    return value
+
 def _write_settings_rule_impl(ctx):
     # type: (...) -> list[DefaultInfo | TemplateVariableInfo]
-    rule_setting = ctx.attr._rule_setting[BuildSettingInfo].value
-    if rule_setting == "unset":
-        fail("rule_setting is unset")
-    with_cfg_setting = ctx.attr._with_cfg_setting[BuildSettingInfo].value
-    if with_cfg_setting == "unset":
-        fail("with_cfg_setting is unset")
+    rule_setting = _setting_value(ctx.attr._rule_setting)
+    with_cfg_setting = _setting_value(ctx.attr._with_cfg_setting)
 
     out = ctx.actions.declare_file(ctx.label.name + "_" + rule_setting[0] + "_" + with_cfg_setting[0])
     ctx.actions.write(out, "name:{},rule_setting:{},with_cfg_setting:{}\n".format(out.basename, rule_setting, with_cfg_setting))
