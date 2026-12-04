@@ -27,6 +27,7 @@ write_settings_rule = rule(
 )
 
 def _data_transition_impl(_settings, _attr):
+    # type: (object, object) -> dict[str, str]
     return {
         "//args_location_expansion/rules:rule_setting": "rule",
     }
@@ -66,6 +67,7 @@ transitioned_test = rule(
         "binary": attr.label(
             cfg = "target",
             executable = True,
+            mandatory = True,
         ),
         "data": attr.label_list(
             allow_files = True,
