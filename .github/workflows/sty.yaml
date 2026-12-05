@@ -3,7 +3,7 @@ name: Starlark types
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, qualification/sty-783eb48-source]
 
 permissions:
   contents: read
