@@ -40,7 +40,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: tamird/sty@bb64d86f857c970d18b73b8255a40106fbf813ce
+      - uses: tamird/sty@783eb48526e511d3ebb39141c48593986cee5a84
         with:
           audit-loads: true
           advisory-pathspecs: ${{ matrix.advisory }}
