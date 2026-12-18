@@ -1,4 +1,3 @@
-load("@bazel_features//:features.bzl", "bazel_features")
 load("@with_cfg.bzl", "with_cfg")
 
 def _executable_test_impl(ctx):
@@ -21,11 +20,9 @@ executable_test = rule(
     test = True,
 )
 
-# Starlark transitions can't read --test_timeout, but they can still set it.
-_short_timeout_test, _short_timeout_test_internal = with_cfg(executable_test).set("test_timeout", "17").build()
+# A macro forces the wrapper path even when Bazel supports rule extension.
+def _wrapped_test(**kwargs):
+    executable_test(**kwargs)
 
-def short_timeout_test(**kwargs):
-    # Test settings only reach the test action if the test target itself is transitioned, which
-    # requires rule extension.
-    if bazel_features.rules.rule_extension_apis_available:
-        _short_timeout_test(**kwargs)
+short_timeout_test, _alias, _frontend_test = with_cfg(executable_test).set("test_timeout", "17").build()
+wrapped_timeout_test, _wrapped_alias, _wrapped_frontend_test = with_cfg(_wrapped_test).set("test_timeout", "17").build()

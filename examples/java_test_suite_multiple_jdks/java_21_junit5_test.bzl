@@ -3,4 +3,4 @@ load("@with_cfg.bzl", "with_cfg")
 
 _builder = with_cfg(java_junit5_test)
 _builder.set("java_language_version", "21").set("java_runtime_version", "remotejdk_21")
-java_21_junit5_test, _java_21_junit5_test_internal = _builder.build()
+java_21_junit5_test, _java_21_junit5_test_internal, _java_21_junit5_test_frontend_test = _builder.build()

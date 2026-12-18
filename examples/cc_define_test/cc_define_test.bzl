@@ -21,4 +21,4 @@ _builder.reset_on_attrs(
     "additional_linker_inputs",
 )
 _builder.resettable(Label(":cc_define_test_original_settings"))
-cc_define_test, _cc_define_test_reset = _builder.build()
+cc_define_test, _cc_define_test_reset, _cc_define_test_frontend_test = _builder.build()

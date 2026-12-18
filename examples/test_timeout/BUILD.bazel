@@ -1,5 +1,5 @@
 load("@rules_shell//shell:sh_binary.bzl", "sh_binary")
-load(":defs.bzl", "short_timeout_test")
+load(":defs.bzl", "short_timeout_test", "wrapped_timeout_test")
 
 sh_binary(
     name = "check_timeout",
@@ -8,5 +8,10 @@ sh_binary(
 
 short_timeout_test(
     name = "short_timeout_test",
+    binary = ":check_timeout",
+)
+
+wrapped_timeout_test(
+    name = "wrapped_timeout_test",
     binary = ":check_timeout",
 )

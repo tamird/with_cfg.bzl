@@ -18,7 +18,7 @@ _first_builder.extend(
         "//conditions:default": _first_builder_copt_default,
     }),
 )
-first_cc_test, _first_cc_test_ = _first_builder.build()
+first_cc_test, _first_cc_test_, _first_cc_test_frontend_test = _first_builder.build()
 
 second_builder = _first_builder.clone()
 
@@ -33,4 +33,4 @@ second_builder.set(
         "//conditions:default": ["-DCXX_VALUE=\"second\""],
     }),
 )
-second_cc_test, _second_cc_test_ = second_builder.build()
+second_cc_test, _second_cc_test_, _second_cc_test_frontend_test = second_builder.build()

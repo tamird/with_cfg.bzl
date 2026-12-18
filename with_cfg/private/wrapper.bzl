@@ -198,15 +198,20 @@ def _wrapper(
         validate_and_get_attr_name(setting): value
         for setting, value in values.items()
     }
+    if rule_info.test:
+        frontend_attrs.update(alias_attrs)
     if original_settings_label:
         alias_attrs["internal_only_reset"] = False
 
+    # Only the alias below the test frontend inherits the transition.
+    # Implicit outputs can also be requested directly.
     transitioning_alias(
         name = alias_name,
+        internal_only_inherit = rule_info.test,
         exports = ":" + original_name,
         tags = tags_with_manual,
         visibility = ["//visibility:private"],
-        **(alias_attrs | common_attrs)
+        **(common_attrs if rule_info.test else alias_attrs | common_attrs)
     )
 
     frontend(

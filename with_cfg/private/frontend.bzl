@@ -1,11 +1,22 @@
 load("@rules_cc//cc/common:cc_info.bzl", "CcInfo")
 load(":providers.bzl", "FrontendInfo")
+load(":setting.bzl", "get_attr_type", "validate_and_get_attr_name")
 
 visibility("private")
 
-def get_frontend(*, executable, test):
+def get_frontend(*, executable, test, transition, values):
     if test:
-        return _frontend_test
+        # The frontend owns TestRunner. Its configuration determines test flags
+        # and which branches of configurable test attributes Bazel selects.
+        return rule(
+            implementation = _frontend_impl,
+            attrs = _frontend_attrs | _frontend_test_attrs | {
+                validate_and_get_attr_name(setting): getattr(attr, get_attr_type(value))()
+                for setting, value in values.items()
+            },
+            cfg = transition,
+            test = True,
+        )
     elif executable:
         return _frontend_executable
     else:
@@ -88,6 +99,9 @@ _frontend_attrs = {
 }
 
 _frontend_test_attrs = {
+    "_allowlist_function_transition": attr.label(
+        default = "@bazel_tools//tools/allowlists/function_transition_allowlist",
+    ),
     "_lcov_merger": attr.label(
         default = configuration_field(fragment = "coverage", name = "output_generator"),
         executable = True,
@@ -101,7 +115,6 @@ _frontend_test_attrs = {
 }
 
 _frontend_executable = rule(_frontend_impl, attrs = _frontend_attrs, executable = True)
-_frontend_test = rule(_frontend_impl, attrs = _frontend_attrs | _frontend_test_attrs, test = True)
 
 def _frontend_default(*, name, exports, **kwargs):
     native.alias(

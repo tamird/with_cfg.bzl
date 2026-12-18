@@ -104,8 +104,11 @@ def _build(*, rule_info, values, operations, mutable_has_been_built, mutable_ori
                 values = values,
                 original_settings_label = original_settings_label,
             )
-            return transitioned_rule, transitioning_alias
-        return transitioned_rule, None
+        else:
+            transitioning_alias = None
+        if rule_info.test:
+            return transitioned_rule, transitioning_alias, None
+        return transitioned_rule, transitioning_alias
 
     transitioning_alias = make_transitioning_alias(
         providers = rule_info.providers,
@@ -116,6 +119,8 @@ def _build(*, rule_info, values, operations, mutable_has_been_built, mutable_ori
     frontend = get_frontend(
         executable = rule_info.executable,
         test = rule_info.test,
+        transition = transition,
+        values = values,
     )
     wrapper = make_wrapper(
         rule_info = rule_info,
@@ -126,6 +131,8 @@ def _build(*, rule_info, values, operations, mutable_has_been_built, mutable_ori
         attrs_to_reset = attrs_to_reset,
     )
 
+    if rule_info.test:
+        return wrapper, transitioning_alias, frontend
     return wrapper, transitioning_alias
 
 def _record_setting(operation, setting, value, *, self, values, operations, mutable_has_been_built, overrides_allowed):

@@ -23,6 +23,7 @@ def make_transitioning_alias(*, providers, transition, values, original_settings
     return rule(
         implementation = _make_transitioning_alias_impl(providers = providers),
         attrs = settings_attrs | resettable_attrs | {
+            "internal_only_inherit": attr.bool(),
             # This attribute name is internal only, so it can only help to choose a name that is
             # treated as a dependency attribute by the IntelliJ plugin:
             # https://github.com/bazelbuild/intellij/blob/11acaac819346f74e930c47594f37d81e274efb1/aspect/intellij_info_impl.bzl#L29
@@ -41,7 +42,7 @@ def _make_transitioning_alias_impl(*, providers):
     return lambda ctx: _transitioning_alias_base_impl(ctx, providers = providers)
 
 def _transitioning_alias_base_impl(ctx, *, providers):
-    is_reset_rule = getattr(ctx.attr, "internal_only_reset", False)
+    is_reset_rule = not ctx.attr.internal_only_inherit and getattr(ctx.attr, "internal_only_reset", False)
 
     # The transition on exports is a split transition with a single outgoing configuration.
     target = ctx.attr.exports[0]

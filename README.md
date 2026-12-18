@@ -54,7 +54,7 @@ _builder.extend("linkopt", select({
 }))
 _builder.resettable(Label(":cc_asan_test_original_settings"))
 _builder.reset_on_attrs("data", "srcs")
-cc_asan_test, cc_asan_test_reset = _builder.build()
+cc_asan_test, cc_asan_test_reset, _asan_frontend_test = _builder.build()
 
 # BUILD.bazel
 load("@with_cfg.bzl", "original_settings")

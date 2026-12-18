@@ -119,7 +119,7 @@ A builder with the following methods:
   via `set()` and `extend()` are automatically reset to their original values for all
   dependencies listed in any of these attributes. This requires `resettable()` to be called on
   the builder and is equivalent to manually wrapping each dependency with the reset rule.
-* `build()`: Returns a pair of:
+* `build()`: Returns the following values:
 
   * a macro that behaves like the original rule, except that the targets created from it *and
     all their transitive dependencies* have the Bazel flags and user-defined build settings
@@ -137,6 +137,10 @@ A builder with the following methods:
       dependencies. The reset rule has a single attribute, `exports`, which accepts a single
       label. The rule will forward all builtin providers as well as the ones specified in
       `extra_providers` from the "exported" target after resetting the settings for it.
+
+  * For tests only, a third value for the test frontend. Bind it to a private
+    global ending in `_test`, e.g. `my_test, _alias, _runner_test = builder.build()`.
+    When Bazel can extend the test rule directly, this value is `None`.
 
   build() can only be called once on a builder. Subsequent calls to other methods except
   `clone()` will fail.

@@ -10,4 +10,4 @@ _builder.extend("linkopt", select({
 }))
 _builder.resettable(Label(":cc_asan_test_original_settings"))
 _builder.reset_on_attrs("data", "srcs", "win_def_file")
-cc_asan_test, cc_asan_test_reset = _builder.build()
+cc_asan_test, cc_asan_test_reset, _cc_asan_test_frontend_test = _builder.build()

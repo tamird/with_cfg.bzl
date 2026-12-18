@@ -8,4 +8,4 @@ _third_builder.extend(
         "//conditions:default": ["-DC_VALUE=\"third\""],
     }),
 )
-third_cc_test, _third_cc_test_ = _third_builder.build()
+third_cc_test, _third_cc_test_, _third_cc_test_frontend_test = _third_builder.build()

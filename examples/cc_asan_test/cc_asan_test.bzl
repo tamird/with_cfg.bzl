@@ -8,4 +8,4 @@ _builder.extend("linkopt", select({
     Label("@rules_cc//cc/compiler:msvc-cl"): None,
     "//conditions:default": ["-fsanitize=address"],
 }))
-cc_asan_test, _cc_asan_test_internal = _builder.build()
+cc_asan_test, _cc_asan_test_internal, _cc_asan_test_frontend_test = _builder.build()

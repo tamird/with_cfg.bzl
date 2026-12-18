@@ -9,4 +9,4 @@ _builder.extend("linkopt", select({
     "//conditions:default": ["-fsanitize=address"],
 }))
 _builder.resettable(Label(":cc_asan_test_original_settings"))
-cc_asan_test, cc_asan_test_reset = _builder.build()
+cc_asan_test, cc_asan_test_reset, _cc_asan_test_frontend_test = _builder.build()

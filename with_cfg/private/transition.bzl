@@ -55,6 +55,9 @@ def _make_transition_impl(*, setting_infos, original_settings_label):
     )
 
 def _transition_base_impl(settings, attr, *, setting_infos, original_settings_label):
+    if getattr(attr, "internal_only_inherit", False):
+        return {}
+
     # internal_only_reset may be missing if this transition is attached to an extended rule rather
     # than a transitioning alias.
     if original_settings_label and getattr(attr, "internal_only_reset", False):
